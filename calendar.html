@@ -4,15 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Calendar - Doral Academy NJHS</title>
-
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="njhs-logo-clean.png">
 
   <style>
-    /* CALENDAR LAYOUT */
-
     .njhs-calendar-page {
       overflow-x: hidden;
     }
@@ -21,16 +17,16 @@
       max-width: 1220px;
       width: calc(100% - 36px);
       box-sizing: border-box;
-      padding: 22px;
       margin: 26px auto;
-      background: rgba(255,255,255,.97);
+      padding: 22px;
+      background: #fff;
     }
 
     .calendar-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 14px;
     }
 
@@ -40,30 +36,25 @@
 
     .calendar-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
     .calendar-actions button {
-      padding: 10px 13px;
-      background: #e5f0fc;
+      padding: 9px 12px;
+      background: #e7f0f9;
       color: #003366;
-      border: 1px solid #003366;
+      border: 1px solid #a8c2da;
       border-radius: 6px;
+      font: 700 14px Arial,sans-serif;
       cursor: pointer;
-      font: 700 14px Arial, sans-serif;
-      transition: background .18s, color .18s;
     }
 
-    .calendar-actions button[aria-pressed="true"] {
-      background: #003366;
-      color: white;
-    }
-
+    .calendar-actions button[aria-pressed="true"],
     .calendar-actions button:hover:not(:disabled) {
-      background: #001a36;
-      color: white;
+      background: #003366;
+      color: #fff;
     }
 
     .calendar-actions button:disabled {
@@ -71,18 +62,10 @@
       cursor: not-allowed;
     }
 
-    .calendar-actions button:focus-visible,
-    .calendar-day:focus-visible,
-    .weekend-button:focus-visible,
-    .day-popup-close:focus-visible {
-      outline: 3px solid #2585d9;
-      outline-offset: 2px;
-    }
-
     .window-controls {
       display: none;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .window-controls.visible {
@@ -93,15 +76,16 @@
       min-width: 145px;
       text-align: center;
       color: #003366;
-      font: 700 13px Arial, sans-serif;
+      font: 700 13px Arial,sans-serif;
     }
 
     .calendar-intro {
+      margin: 13px 0 22px;
       font-size: 15px;
-      margin: 15px 0 22px;
+      color: #46586a;
     }
 
-    /* MONTH BOXES */
+    /* MONDAY-FRIDAY A/B CALENDAR */
 
     .school-months {
       display: grid;
@@ -117,18 +101,18 @@
     .month-panel {
       min-width: 0;
       border: 2px solid #171717;
-      background: white;
-      font-family: Arial, sans-serif;
+      background: #fff;
+      font-family: Arial,sans-serif;
     }
 
     .month-title {
       padding: 8px 3px;
+      border-bottom: 2px solid #171717;
       background: #828282;
-      color: white;
+      color: #fff;
+      font: 800 clamp(14px,1.3vw,20px) Arial,sans-serif;
       text-align: center;
       text-transform: uppercase;
-      border-bottom: 2px solid #171717;
-      font: 800 clamp(14px,1.3vw,20px) Arial,sans-serif;
     }
 
     .day-grid {
@@ -137,8 +121,8 @@
     }
 
     .day-grid > * {
-      min-width: 0;
       box-sizing: border-box;
+      min-width: 0;
       border-right: 1px solid #171717;
       border-bottom: 1px solid #171717;
     }
@@ -164,20 +148,20 @@
     }
 
     .calendar-day {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       gap: 1px;
-      width: 100%;
       padding: 2px 1px;
-      border-left: 0;
       border-top: 0;
+      border-left: 0;
       border-radius: 0;
-      background: white;
-      color: #080808;
-      cursor: pointer;
+      background: #fff;
+      color: #111;
       font: 800 clamp(14px,1.25vw,19px) Arial,sans-serif;
+      cursor: pointer;
     }
 
     .calendar-day:hover {
@@ -190,28 +174,46 @@
       outline-offset: -3px;
     }
 
-    .blank-day {
-      background: white;
-    }
-
     .calendar-day .day-note {
       color: #003366;
       font: 800 9px Arial,sans-serif;
-      line-height: 1.1;
     }
 
     /* SCHOOL COLORS */
 
-    .calendar-day.new-teachers { background: #ffff00; }
-    .calendar-day.planning { background: #08c4e8; }
-    .calendar-day.planning-no-opt { background: #bb96d3; }
-    .calendar-day.holiday { background: #8bcc4c; }
-    .calendar-day.recess { background: #ffbf00; }
-    .calendar-day.semester { background: #f91111; }
-    .calendar-day.early-release { background: #f585ed; }
-    .calendar-day.meeting-day { background: #d8ecff; }
+    .calendar-day.new-teachers {
+      background: #ffff00;
+    }
 
-    /* EVENTS AND DEADLINES */
+    .calendar-day.planning {
+      background: #08c4e8;
+    }
+
+    .calendar-day.planning-no-opt {
+      background: #bb96d3;
+    }
+
+    .calendar-day.holiday {
+      background: #8bcc4c;
+    }
+
+    .calendar-day.recess {
+      background: #ffbf00;
+    }
+
+    .calendar-day.semester {
+      background: #f91111;
+    }
+
+    .calendar-day.early-release {
+      background: #f585ed;
+    }
+
+    .calendar-day.meeting-day {
+      background: #d8ecff;
+    }
+
+    /* EVENTS AND DUE DATES */
 
     .calendar-day.event-day:not(.deadline-day) {
       box-shadow: inset 0 0 0 2px #2875b9;
@@ -222,13 +224,13 @@
     }
 
     .calendar-day.deadline-day .day-note {
-      color: white;
       background: #003366;
+      color: #fff;
       border-radius: 3px;
       padding: 1px 4px;
     }
 
-    /* NJHS WATERMARKS */
+    /* NJHS MEETING WATERMARK */
 
     .calendar-day.watermark-day {
       position: relative;
@@ -256,23 +258,23 @@
     /* SEMESTER SUMMARY */
 
     .semester-summary {
-      border: 5px solid #111;
       align-self: stretch;
-      padding: 17px 12px;
-      text-align: center;
+      border: 5px solid #111;
       background: #fffecb;
+      padding: 16px;
+      text-align: center;
       font-family: Arial,sans-serif;
     }
 
     .semester-summary h3 {
-      margin: 0 0 22px;
+      margin: 0 0 18px;
+      font: 800 23px/1.2 Arial,sans-serif;
       color: #111;
-      font: 800 24px/1.18 Arial,sans-serif;
     }
 
     .semester-summary p {
+      font: 21px/1.5 Arial,sans-serif;
       margin: 0;
-      font: 22px/1.5 Arial,sans-serif;
     }
 
     .three-months .semester-summary {
@@ -281,24 +283,22 @@
 
     /* WEEKEND EVENTS */
 
-    .weekend-section,
-    .fundraising-section {
-      margin-top: 29px;
-      border-top: 1px solid #d6e0e9;
+    .supplemental-section {
+      border-top: 1px solid #e0e7ee;
+      margin-top: 26px;
       padding-top: 20px;
     }
 
-    .weekend-section h3,
-    .fundraising-section h3 {
-      margin: 0 0 11px;
+    .supplemental-section h3 {
       color: #003366;
       font-size: 23px;
+      margin: 0 0 10px;
     }
 
-    .helper-text {
-      margin: 0 0 12px;
+    .supplemental-section > p {
+      margin: 0 0 14px;
+      color: #536577;
       font-size: 14px;
-      color: #526578;
     }
 
     .weekend-buttons {
@@ -308,11 +308,11 @@
     }
 
     .weekend-button {
+      border: 1px solid #bed0df;
+      border-radius: 7px;
+      background: #f4f7fa;
       padding: 9px 12px;
-      background: #eef5ff;
       color: #003366;
-      border: 1px solid #b0cbe4;
-      border-radius: 8px;
       cursor: pointer;
       font: 700 13px Arial,sans-serif;
     }
@@ -332,50 +332,39 @@
     .fundraiser-grid {
       display: grid;
       grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .fundraiser-month {
-      min-width: 0;
-      border: 1px solid #dbe5f0;
-      background: #f7faff;
-      border-radius: 11px;
+      border: 1px solid #e1e7ee;
+      border-radius: 10px;
       padding: 15px;
+      background: #fbfcfe;
     }
 
     .fundraiser-month h4 {
       margin: 0 0 10px;
-      color: #003366;
       font-size: 18px;
+      color: #003366;
     }
 
     .fundraiser-month ul {
-      padding-left: 19px;
       margin: 0;
+      padding-left: 20px;
     }
 
     .fundraiser-month li {
-      line-height: 1.5;
-      margin: 0 0 12px;
+      margin-bottom: 11px;
       font-size: 14px;
-    }
-
-    .fundraiser-month li:last-child {
-      margin-bottom: 0;
+      line-height: 1.5;
     }
 
     .fundraiser-month a {
-      color: #004b91;
-      font-weight: 700;
-      overflow-wrap: anywhere;
+      color: #005092;
+      text-underline-offset: 3px;
     }
 
-    .fundraiser-month .link-row {
-      display: block;
-      margin-top: 4px;
-    }
-
-    /* DATE POPUP */
+    /* FLOATING DETAILS POPUP */
 
     .day-popup[hidden] {
       display: none !important;
@@ -385,67 +374,72 @@
       position: fixed;
       z-index: 1000;
       box-sizing: border-box;
-      width: min(430px,calc(100vw - 28px));
-      max-height: min(75dvh,560px);
+      width: min(435px,calc(100vw - 28px));
+      max-height: min(76dvh,555px);
       overflow-y: auto;
-      padding: 20px 22px;
-      border: 1px solid #c1d8ec;
-      border-top: 5px solid #003366;
-      border-radius: 17px;
-      background: #f2f8ff;
-      color: #142b44;
-      box-shadow: 0 15px 42px rgba(0,25,60,.24);
+      padding: 21px 23px;
+      background: #f8fbfe;
+      border: 1px solid #d3e0ec;
+      border-top: 4px solid #003366;
+      border-radius: 13px;
+      color: #213c54;
+      box-shadow: 0 13px 38px rgba(0,25,60,.2);
     }
 
     .day-popup-close {
       position: absolute;
-      top: 10px;
-      right: 11px;
+      top: 9px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      width: 33px;
-      height: 33px;
       border: 0;
       border-radius: 50%;
       background: transparent;
       color: #003366;
-      font: 26px/1 Arial,sans-serif;
       cursor: pointer;
+      font: 26px Arial,sans-serif;
     }
 
     .day-popup-close:hover {
-      background: #dcecfb;
+      background: #e8f0f8;
     }
 
     .day-popup-eyebrow {
-      margin: 0 35px 6px 0;
-      color: #487297;
+      margin: 0 38px 6px 0;
+      color: #57748e;
       font: 700 11px Arial,sans-serif;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
 
     .day-popup h3 {
-      margin: 0 30px 13px 0;
+      margin: 0 30px 12px 0;
       color: #003366;
       font: 700 23px/1.25 Georgia,serif;
     }
 
     .day-popup-code {
       display: inline-block;
-      margin-left: 5px;
-      padding: 4px 8px;
-      vertical-align: middle;
-      border-radius: 6px;
-      background: #dbeaf9;
-      color: #003366;
-      font: 800 13px Arial,sans-serif;
+      margin-left: 6px;
+      background: #e3effa;
+      border-radius: 5px;
+      padding: 3px 8px;
+      font: 800 12px Arial,sans-serif;
     }
 
-    .popup-entry {
-      margin-top: 13px;
-      padding-top: 12px;
-      border-top: 1px solid #d2e3f4;
+    /* OVERRIDE GLOBAL SECTION STYLING IN POPUP */
+
+    .day-popup section.popup-entry {
+      margin: 13px 0 0;
+      padding: 12px 0 0;
+      max-width: none;
+      border: 0;
+      border-top: 1px solid #dde7f0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
     }
 
     .popup-entry h4 {
@@ -456,8 +450,8 @@
 
     .popup-entry p {
       margin: 6px 0;
-      line-height: 1.5;
       font-size: 14px;
+      line-height: 1.5;
     }
 
     .popup-entry ul {
@@ -466,44 +460,43 @@
     }
 
     .popup-entry li {
-      line-height: 1.5;
-      font-size: 14px;
       margin: 5px 0;
+      font-size: 14px;
+      line-height: 1.55;
     }
 
     .popup-entry a {
       display: inline-block;
-      margin: 5px 9px 3px 0;
-      color: #004b91;
+      margin: 5px 10px 4px 0;
+      color: #005092;
       font-weight: 700;
       overflow-wrap: anywhere;
     }
 
     .day-popup-hint {
-      margin: 15px 0 0;
-      color: #667f96;
+      color: #657b90;
+      margin: 14px 0 0;
       font: 12px Arial,sans-serif;
     }
 
-    /* COLOR KEY */
+    /* CALENDAR KEY */
 
     .calendar-key {
-      margin-top: 29px;
+      border-top: 1px solid #e0e7ee;
+      margin-top: 26px;
       padding-top: 20px;
-      border-top: 1px solid #d6e0e9;
     }
 
     .calendar-key h3 {
-      margin: 0 0 13px;
       color: #003366;
-      font-family: Georgia,serif;
-      font-size: 24px;
+      font-size: 23px;
+      margin: 0 0 12px;
     }
 
     .key-items {
       display: flex;
       flex-wrap: wrap;
-      gap: 13px 20px;
+      gap: 12px 20px;
     }
 
     .key-item {
@@ -515,24 +508,42 @@
 
     .key-color {
       display: inline-block;
-      flex-shrink: 0;
-      width: 23px;
-      height: 23px;
+      width: 22px;
+      height: 22px;
+      flex: none;
       border: 2px solid #111;
     }
 
-    .key-color.new-teachers { background: #ffff00; }
-    .key-color.planning { background: #08c4e8; }
-    .key-color.planning-no-opt { background: #bb96d3; }
-    .key-color.holiday { background: #8bcc4c; }
-    .key-color.recess { background: #ffbf00; }
-    .key-color.semester { background: #f91111; }
-    .key-color.early-release { background: #f585ed; }
-    .key-color.meeting-day { background: #d8ecff; }
+    .key-color.new-teachers {
+      background: #ffff00;
+    }
 
-    .key-color.deadline-day {
-      background: white;
-      box-shadow: inset 0 0 0 3px #111;
+    .key-color.planning {
+      background: #08c4e8;
+    }
+
+    .key-color.planning-no-opt {
+      background: #bb96d3;
+    }
+
+    .key-color.holiday {
+      background: #8bcc4c;
+    }
+
+    .key-color.recess {
+      background: #ffbf00;
+    }
+
+    .key-color.semester {
+      background: #f91111;
+    }
+
+    .key-color.early-release {
+      background: #f585ed;
+    }
+
+    .key-color.meeting-day {
+      background: #d8ecff;
     }
 
     .key-color.event-day {
@@ -540,21 +551,21 @@
       box-shadow: inset 0 0 0 2px #2875b9;
     }
 
-    .ab-explanation {
-      margin: 14px 0 0;
-      font-size: 14px;
+    .key-color.deadline-day {
+      background: white;
+      box-shadow: inset 0 0 0 3px #111;
     }
 
-    /* RESPONSIVE DESIGN */
+    /* TABLETS */
 
-    @media (max-width: 1150px) {
+    @media (max-width:1150px) {
       .school-months,
       .school-months.three-months {
         grid-template-columns: repeat(3,minmax(0,1fr));
       }
     }
 
-    @media (max-width: 820px) {
+    @media (max-width:820px) {
       .school-months,
       .school-months.three-months {
         grid-template-columns: repeat(2,minmax(0,1fr));
@@ -565,7 +576,9 @@
       }
     }
 
-    @media (max-width: 570px) {
+    /* MOBILE */
+
+    @media (max-width:570px) {
       .njhs-calendar-page .calendar-content {
         width: calc(100% - 16px);
         padding: 16px 11px;
@@ -596,7 +609,6 @@
         grid-template-columns: 1fr;
         max-width: 450px;
         margin: auto;
-        gap: 18px;
       }
 
       .month-title {
@@ -604,32 +616,24 @@
       }
 
       .calendar-day {
-        font-size: 23px;
+        font-size: 22px;
       }
 
       .calendar-day,
       .blank-day {
-        min-height: 53px;
+        min-height: 52px;
       }
 
       .weekday {
-        font-size: 21px;
-      }
-
-      .semester-summary {
-        min-height: 165px;
-      }
-
-      .key-item {
-        font-size: 13px;
+        font-size: 20px;
       }
 
       .day-popup {
         top: auto !important;
-        bottom: max(14px,env(safe-area-inset-bottom)) !important;
+        bottom: max(12px,env(safe-area-inset-bottom)) !important;
         left: 50% !important;
         transform: translateX(-50%);
-        max-height: min(65dvh,460px);
+        max-height: min(65dvh,470px);
       }
     }
   </style>
@@ -638,7 +642,7 @@
 <body class="njhs-calendar-page">
 
   <header>
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
     </nav>
 
@@ -649,6 +653,7 @@
   <main>
     <section class="calendar-content">
 
+      <!-- VIEW CONTROLS -->
       <div class="calendar-top">
         <h2>2026–2027 School Calendar</h2>
 
@@ -668,64 +673,60 @@
           <div class="window-controls" id="window-controls">
             <button id="prev-month"
                     type="button"
-                    aria-label="Previous month">←</button>
-
+                    aria-label="Previous month">
+              ←
+            </button>
             <span id="visible-range"></span>
-
             <button id="next-month"
                     type="button"
-                    aria-label="Next month">→</button>
+                    aria-label="Next month">
+              →
+            </button>
           </div>
         </div>
       </div>
 
       <p class="calendar-intro">
-        Click a date for event information;
-        click it again to close.
-        <strong>DUE</strong> dates have thick black outlines.
-        School calendars show weekdays only, so weekend
-        events are listed below.
+        Select a date for details; select it again
+        to close. <strong>DUE</strong> dates have
+        a thick black outline.
+        Cards for Hospitalized Kids activities can
+        earn <strong>one event credit maximum
+        per school year</strong>.
       </p>
 
       <div class="school-months" id="school-months"></div>
 
       <!-- WEEKEND EVENTS -->
-
-      <div class="weekend-section">
+      <div class="supplemental-section">
         <h3>Weekend Events</h3>
-
-        <p class="helper-text">
-          These events are on Saturdays or Sundays,
-          outside the Monday–Friday school grid.
-          Click a date for the full details.
+        <p>
+          Weekend activities are listed here because
+          the school A/B calendar displays
+          Monday through Friday.
         </p>
-
-        <div class="weekend-buttons" id="weekend-buttons"></div>
+        <div class="weekend-buttons"
+             id="weekend-buttons"></div>
       </div>
 
-      <!-- MONTHLY FUNDRAISERS -->
-
-      <div class="fundraising-section">
+      <!-- FUNDRAISERS -->
+      <div class="supplemental-section">
         <h3>Monthly Fundraisers</h3>
-
-        <p class="helper-text">
-          No individual donation deadlines were provided.
-          Each $7 donation earns one credit; donating $14
-          does not earn two credits. Complete two fundraiser
-          credits by January 14, 2027.
+        <p>
+          $7 donation = 1 fundraiser credit,
+          with no multipliers.
+          Two fundraiser credits are due by
+          January 14, 2027.
         </p>
 
         <div class="fundraiser-grid">
 
           <div class="fundraiser-month">
             <h4>October 2026</h4>
-
             <ul>
               <li>
-                <strong>Global Empowerment Mission:</strong>
-                Disaster-relief and recovery work.
-
-                <span class="link-row">
+                <strong>Global Empowerment Mission</strong>
+                <p>
                   <a href="https://give.gem.org/campaign/735778/donate"
                      target="_blank"
                      rel="noopener noreferrer">Donate</a>
@@ -733,15 +734,11 @@
                   <a href="https://forms.gle/nMfaBUAVE4X3Z4fW6"
                      target="_blank"
                      rel="noopener noreferrer">Submit proof</a>
-                </span>
+                </p>
               </li>
-
               <li>
-                <strong>Mia's Miracles:</strong>
-                Support for families facing
-                serious childhood illnesses.
-
-                <span class="link-row">
+                <strong>Mia's Miracles</strong>
+                <p>
                   <a href="https://mias-miracles.org/donate/"
                      target="_blank"
                      rel="noopener noreferrer">Donate</a>
@@ -749,60 +746,62 @@
                   <a href="https://forms.gle/xfF3gVF7sdRYBU6Y8"
                      target="_blank"
                      rel="noopener noreferrer">Submit proof</a>
-                </span>
+                </p>
               </li>
             </ul>
           </div>
 
           <div class="fundraiser-month">
             <h4>November 2026</h4>
-
             <ul>
               <li>
-                <strong>Wounded Warrior Project:</strong>
-                Choose the option indicating the donation
-                is on behalf of a company and enter
-                <strong>Doral Academy NJHS</strong>.
-
-                <span class="link-row">
-                  <a href="https://support.woundedwarriorproject.org/Default.aspx?tsid=37977"
-                     target="_blank"
-                     rel="noopener noreferrer">Donate</a>
-                  ·
-                  <a href="https://forms.gle/F6t3YPgR1nLFfQQY8"
-                     target="_blank"
-                     rel="noopener noreferrer">Submit proof</a>
-                </span>
+                <strong>Wounded Warrior Project</strong>
+                <p>
+                  Enter “Doral Academy NJHS”
+                  as the donation's company name.
+                </p>
+                <a href="https://support.woundedwarriorproject.org/Default.aspx?tsid=37977"
+                   target="_blank"
+                   rel="noopener noreferrer">Donate</a>
+                ·
+                <a href="https://forms.gle/F6t3YPgR1nLFfQQY8"
+                   target="_blank"
+                   rel="noopener noreferrer">Submit proof</a>
               </li>
             </ul>
           </div>
 
           <div class="fundraiser-month">
             <h4>December 2026</h4>
-
             <ul>
               <li>
-                <strong>Cristina's Academy:</strong>
-                Add a donation note indicating it is on behalf
-                of <strong>Doral Academy NJHS</strong>.
-                <em>Donation and proof-form URLs not provided.</em>
+                <strong>Cristina's Academy</strong>
+                <p>
+                  Include “Doral Academy NJHS”
+                  in the donation note.
+                </p>
               </li>
-
               <li>
-                <strong>Box of Joy /
-                Cross Catholic Outreach:</strong>
-                In optional comments enter
-                <strong>Doral Academy NJHS</strong>.
-                <em>Donation and proof-form URLs not provided.</em>
+                <strong>
+                  Box of Joy / Cross Catholic Outreach
+                </strong>
+                <p>
+                  Include “Doral Academy NJHS”
+                  in the optional comments.
+                </p>
               </li>
             </ul>
+
+            <p style="font-size:13px;color:#5c6d7f">
+              December donation and proof-form URLs
+              were not supplied.
+            </p>
           </div>
 
         </div>
       </div>
 
       <!-- COLOR KEY -->
-
       <div class="calendar-key">
         <h3>Calendar Color Key</h3>
 
@@ -811,58 +810,43 @@
             <span class="key-color new-teachers"></span>
             New Teachers Report
           </span>
-
           <span class="key-item">
             <span class="key-color planning"></span>
             Teacher Planning Day
           </span>
-
           <span class="key-item">
             <span class="key-color planning-no-opt"></span>
             Teacher Planning Day NO OPT
           </span>
-
           <span class="key-item">
             <span class="key-color holiday"></span>
             Legal Holiday
           </span>
-
           <span class="key-item">
             <span class="key-color recess"></span>
-            Recess Day
+            Recess
           </span>
-
           <span class="key-item">
             <span class="key-color semester"></span>
             Beginning/End of Semester
           </span>
-
           <span class="key-item">
             <span class="key-color early-release"></span>
-            Early Release Day
+            Early Release
           </span>
-
           <span class="key-item">
             <span class="key-color meeting-day"></span>
-            NJHS Meeting / Watermark
+            NJHS Meeting
           </span>
-
           <span class="key-item">
             <span class="key-color event-day"></span>
             Event
           </span>
-
           <span class="key-item">
             <span class="key-color deadline-day"></span>
-            DUE (Thick Black Outline)
+            DUE (thick outline)
           </span>
         </div>
-
-        <p class="ab-explanation">
-          <strong>A/B labels:</strong>
-          The letter after a date (such as 2A or 3B)
-          indicates the school-day schedule.
-        </p>
       </div>
 
     </section>
@@ -870,22 +854,22 @@
 
   <!-- FLOATING POPUP -->
 
-  <aside class="day-popup"
-         id="day-popup"
+  <aside id="day-popup"
+         class="day-popup"
          role="dialog"
          aria-modal="false"
          aria-labelledby="day-popup-title"
          hidden>
 
-    <button class="day-popup-close"
-            id="day-popup-close"
+    <button id="day-popup-close"
+            class="day-popup-close"
             type="button"
-            aria-label="Close date details">×</button>
+            aria-label="Close details">
+      ×
+    </button>
 
-    <p class="day-popup-eyebrow">School Calendar Details</p>
-
+    <p class="day-popup-eyebrow">Calendar details</p>
     <h3 id="day-popup-title"></h3>
-
     <div id="day-popup-content"></div>
 
     <p class="day-popup-hint">
@@ -895,7 +879,8 @@
   </aside>
 
   <script>
-    /* A/B SCHOOL DAY LABELS */
+
+    /* ORIGINAL SCHOOL A/B SCHEDULE */
 
     const abByMonth = {
       '2026-08':
@@ -934,29 +919,35 @@
 
     const schoolCodes = {};
 
-    Object.entries(abByMonth).forEach(([month, codes]) => {
-      codes.split(' ').forEach(code => {
-        const parts = code.match(/^(\d+)([AB])$/);
+    Object.entries(abByMonth).forEach(([month,text]) => {
+      text.split(' ').forEach(token => {
+        const match = token.match(/^(\d+)([AB])$/);
 
-        if (parts) {
+        if (match) {
           schoolCodes[
-            month + '-' + parts[1].padStart(2,'0')
-          ] = parts[2];
+            month + '-' + match[1].padStart(2,'0')
+          ] = match[2];
         }
       });
     });
 
-    /* SCHOOL HOLIDAYS AND SEMESTERS */
+    /* SCHOOL COLOR CODING */
 
     const markedDays = {};
 
-    function addDays(year, month, days, type, description) {
+    function addDays(
+      year, month, days, type, description
+    ) {
       days.forEach(day => {
         const key =
-          `${year}-${String(month).padStart(2,'0')}-` +
+          `${year}-` +
+          `${String(month).padStart(2,'0')}-` +
           `${String(day).padStart(2,'0')}`;
 
-        markedDays[key] = { type, description };
+        markedDays[key] = {
+          type,
+          description
+        };
       });
     }
 
@@ -1058,122 +1049,123 @@
 
     const meetingSet = new Set(meetingDates);
 
-    /* EVENTS AND DEADLINES */
+    /* EVENT DATA */
 
     const eventDetails = {};
 
-    function addEvent(date, data) {
-      if (!eventDetails[date]) {
-        eventDetails[date] = [];
-      }
-      eventDetails[date].push(data);
+    function addEvent(date,details) {
+      (eventDetails[date] ||= []).push(details);
     }
 
+    /* MONTHLY MEETINGS */
+
     meetingDates.forEach(date => {
-      addEvent(date, {
+      addEvent(date,{
         type:'meeting',
         title:'NJHS Monthly Meeting',
         details:[
-          'Check chapter announcements for time and location.'
+          'Check chapter materials for the meeting location and attendance instructions.'
         ]
       });
     });
 
-    /* OCTOBER */
+    /* OCTOBER EVENTS */
 
-    addEvent('2026-10-17', {
+    addEvent('2026-10-17',{
       type:'event',
       title:'Klean Street Klean Minds',
       time:'9:00 AM–12:00 PM',
-      location:'5801 Northeast 2nd Avenue, Miami, FL 33137',
+      location:
+        '5801 Northeast 2nd Avenue, Miami, FL 33137',
       details:[
-        'Street-cleanup service event. Meet next to the church; look for the City of Miami truck.',
-        'Wear closed-toe shoes and comfortable, breathable, sun-protective clothing.',
-        'Parking: lot next to church (do not block gate), grass behind building, or side/church lot if space allows.',
-        'Sign up through both the official site and club Google Form; their exact URLs were not supplied.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
+        'Street cleanup; meet beside the church near the City of Miami truck.',
+        'Wear closed-toe shoes and comfortable, sun-protective clothing.',
+        'Parking near church: do not block the gate.',
+        'Official-site and club sign-up URLs were not provided.'
       ]
     });
 
-    addEvent('2026-10-19', {
+    addEvent('2026-10-19',{
       type:'event',
       title:'Trivia Fun',
       time:'3:30–4:30 PM',
       location:"Orgill's Room, 102A",
       details:[
-        'Activity for new members to meet and have fun.',
-        '25 spots available.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
+        'Fun activity for new members; 25 spaces.'
       ],
       links:[
-        {
-          label:'Sign-up form',
-          url:'https://forms.gle/LJaqfLmsAAzRFNNAA'
-        }
+        ['Sign up','https://forms.gle/LJaqfLmsAAzRFNNAA']
       ]
     });
 
-    addEvent('2026-10-21', {
+    /* ONE ANNUAL CREDIT FOR HOSPITALIZED KIDS */
+
+    const cardLimit =
+      'Card-making credit rule: a maximum of ONE event credit per school year may come from Cards for Hospitalized Kids activities, even if you submit cards in several months.';
+
+    const cardAddress =
+      'Mail to Cards for Hospitalized Kids, 7290 W. Devon, Chicago, IL 60631.';
+
+    const cardProof =
+      'Email a photo of the addressed, enveloped cards and required mailing proof to njhsdoralacademy@gmail.com.';
+
+    const cardIdeas = [
+      [
+        'Card-making ideas',
+        'https://www.cardsforhospitalizedkids.com/make-general-cards.html'
+      ]
+    ];
+
+    addEvent('2026-10-21',{
       type:'deadline',
       title:'DUE: Halloween Cards for Hospitalized Kids',
-      time:'By 11:59 PM',
-      location:'At home / mail to Cards for Hospitalized Kids, 7290 W. Devon, Chicago, IL 60631',
+      time:'11:59 PM',
       details:[
-        'Make thoughtful, festive Halloween cards. Three cards earn one event credit; no multipliers.',
-        'Send photo proof of the addressed envelope and mailing to njhsdoralacademy@gmail.com.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
+        'Three handmade Halloween cards qualify for one event credit.',
+        cardLimit,
+        cardAddress,
+        cardProof
       ],
-      links:[
-        {
-          label:'Card-making ideas',
-          url:'https://www.cardsforhospitalizedkids.com/make-general-cards.html'
-        }
-      ]
+      links:cardIdeas
     });
 
-    /* NOVEMBER */
+    /* NOVEMBER EVENTS */
 
-    addEvent('2026-11-14', {
+    addEvent('2026-11-14',{
       type:'deadline',
-      title:'DUE: $15 NJHS Club Fee',
+      title:'DUE: NJHS Club Fee ($15)',
       details:[
-        'The $15 membership fee was due November 14, 2026.',
-        'If it has not been paid, contact the NJHS sponsor about next steps.'
+        'The $15 annual club fee was due. Contact the sponsor to check payment status.'
       ]
     });
 
-    addEvent('2026-11-20', {
+    addEvent('2026-11-20',{
       type:'deadline',
       title:'DUE: Thanksgiving Cards for Hospitalized Kids',
-      time:'By 11:59 PM',
-      location:'At home / mail to Cards for Hospitalized Kids, 7290 W. Devon, Chicago, IL 60631',
+      time:'11:59 PM',
       details:[
-        'Make festive Thanksgiving cards. Three cards earn one event credit; no multipliers.',
-        'Email photo proof of addressed envelopes and mailing to njhsdoralacademy@gmail.com.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
+        'Three handmade Thanksgiving cards qualify for one event credit.',
+        cardLimit,
+        cardAddress,
+        cardProof
       ],
-      links:[
-        {
-          label:'Card-making ideas',
-          url:'https://www.cardsforhospitalizedkids.com/make-general-cards.html'
-        }
-      ]
+      links:cardIdeas
     });
 
-    addEvent('2026-11-21', {
+    addEvent('2026-11-21',{
       type:'event',
       title:'Klean Streets Klean Minds',
       time:'9:00 AM–12:00 PM',
-      location:'5801 Northeast 2nd Avenue, Miami, FL 33137',
+      location:
+        '5801 Northeast 2nd Avenue, Miami, FL 33137',
       details:[
-        'Street cleanup. Meet next to the church; look for the City of Miami truck.',
-        'Closed-toe shoes, comfortable breathable clothes and sun protection recommended.',
-        'Parking: neighboring lot (do not block gate), rear grass, or side/church lots if available.',
-        'Official RSVP and club Google Form are mentioned, but their URLs were not supplied.',
-        'Email picture proof to njhsdoralacademy@gmail.com; include event name, date, full name, and grade.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
+        'Meet by the church near the City of Miami truck.',
+        'Wear closed-toe shoes and sun protection.',
+        'Email picture proof with the event name, date, name, and grade to njhsdoralacademy@gmail.com.'
       ]
     });
+
+    /* NOVEMBER BOX OF JOY */
 
     [
       '2026-11-21',
@@ -1181,74 +1173,74 @@
       '2026-11-28',
       '2026-11-29'
     ].forEach(date => {
-      addEvent(date, {
+      addEvent(date,{
         type:'event',
-        title:'Box of Joy Volunteer Event',
-        location:'2260 NW 114th Avenue, Miami, FL',
-        time:'Listed shifts: 8:30 AM–11:30 PM, 11:00 AM–2:00 PM, or 1:30–4:30 PM',
+        title:'Box of Joy Volunteering',
+        location:
+          '2260 NW 114th Avenue, Miami, FL',
+        time:
+          'Various shifts; confirm the selected shift with the organizer.',
         details:[
-          'Weekend volunteering; register with Cross Catholic Outreach and the club form. Exact sign-up URLs were not supplied.',
-          'The first shift ends at 11:30 PM in the supplied information; please verify the time.',
-          'Email picture proof to njhsdoralacademy@gmail.com with event name, full name, and grade.',
-          'Coordinators: Gia Makhija and Lucas Montealegre.'
+          'Assist with Box of Joy activities.',
+          'Submit picture proof to njhsdoralacademy@gmail.com.'
         ]
       });
     });
 
-    /* DECEMBER — CORRECTED EVENTS */
+    /* DECEMBER EVENTS */
 
-    addEvent('2026-12-02', {
+    addEvent('2026-12-02',{
       type:'event',
       title:'Teen Art for Seniors (Community Action Days)',
       time:'4:00–5:00 PM',
-      location:'401 Westward Drive, Miami Springs, FL 33166',
+      location:
+        '401 Westward Drive, Miami Springs, FL 33166',
       details:[
-        'Make cheerful cards for seniors as part of a community art activity.',
-        'RSVP noted as not required; an information page and club Google Form were mentioned but URLs were not supplied.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
-      ]
-    });
-
-    addEvent('2026-12-12', {
-      type:'event',
-      title:'Holiday Toy and Meal Distribution',
-      location:'Mana Wynwood, 320 NW 23rd Street, Miami, FL 33127',
-      time:'Depends on chosen time slot',
-      details:[
-        'Volunteer role and responsibilities depend on the shift selected.',
-        'Wear closed-toe shoes and comfortable clothes; some roles may be outdoors.',
-        'Organization RSVP and club Google Form were mentioned, but their URLs were not supplied.',
-        'Send picture proof to njhsdoralacademy@gmail.com; include event name, date, full name, and grade.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
-      ]
-    });
-
-    addEvent('2026-12-17', {
-      type:'deadline',
-      title:'DUE: Holiday Cards for Hospitalized Kids',
-      time:'By 11:59 PM on December 17, 2026',
-      location:'At home / mail to Cards for Hospitalized Kids, 7290 W. Devon, Chicago, IL 60631',
-      details:[
-        'Three cards earn one event credit. Maximum of two event credits may come from card events.',
-        'Email photo proof of addressed and enveloped cards to njhsdoralacademy@gmail.com; late submissions may not be accepted.',
-        'Coordinators: Gia Makhija and Lucas Montealegre.'
+        'Make cards for seniors.',
+        'The club announcement describes this as a Community Action Days activity. Check the club sign-up details.'
       ],
       links:[
-        {
-          label:'Card-making ideas',
-          url:'https://www.cardsforhospitalizedkids.com/make-general-cards.html'
-        }
+        [
+          'December NJHS Meeting Slides',
+          'NJHS%20December%20Meeting%2026-27.pdf'
+        ]
       ]
     });
 
-    /* JANUARY SEMESTER DEADLINE */
-
-    addEvent('2027-01-14', {
-      type:'deadline',
-      title:'DUE: NJHS Semester Requirements',
+    addEvent('2026-12-12',{
+      type:'event',
+      title:'Holiday Toy and Meal Distribution',
+      time:'Depends on chosen volunteer shift',
+      location:
+        'Mana Wynwood, 320 NW 23rd Street, Miami, FL 33127',
       details:[
-        'All members must complete 2 service events and 2 fundraiser credits by January 14, 2027 (14A).',
-        'The $15 club fee was due November 14, 2026; contact the sponsor if unpaid.'
+        'Role depends on assigned shift. Wear closed-toe shoes and comfortable clothing.',
+        'Email picture proof to njhsdoralacademy@gmail.com; subject: event name, date, full name, and grade.'
+      ]
+    });
+
+    addEvent('2026-12-17',{
+      type:'deadline',
+      title:'DUE: Holiday Cards for Hospitalized Kids',
+      time:'11:59 PM, December 17, 2026',
+      details:[
+        'Three handmade cards qualify for one event credit.',
+        cardLimit,
+        cardAddress,
+        cardProof,
+        'Late submissions may not be accepted.'
+      ],
+      links:cardIdeas
+    });
+
+    /* JANUARY 14 REQUIREMENT DEADLINE */
+
+    addEvent('2027-01-14',{
+      type:'deadline',
+      title:'DUE: First-Semester NJHS Requirements',
+      details:[
+        'Complete two service-event credits and two fundraiser credits.',
+        'Cards for Hospitalized Kids activities can count for one event credit maximum over the entire school year.'
       ]
     });
 
@@ -1273,6 +1265,9 @@
     const popupContent =
       document.getElementById('day-popup-content');
 
+    const weekendContainer =
+      document.getElementById('weekend-buttons');
+
     const rangeLabel =
       document.getElementById('visible-range');
 
@@ -1291,13 +1286,14 @@
     const controls =
       document.getElementById('window-controls');
 
-    const weekendContainer =
-      document.getElementById('weekend-buttons');
+    const firstSchoolMonth =
+      new Date(2026,7,1);
 
-    const firstSchoolMonth = new Date(2026,7,1);
-    const lastWindowStart = new Date(2027,3,1);
+    const lastWindowStart =
+      new Date(2027,3,1);
 
-    let windowStart = new Date(2026,10,1);
+    let windowStart =
+      new Date(2026,10,1);
 
     let viewMode =
       window.matchMedia('(max-width:570px)').matches
@@ -1307,32 +1303,50 @@
     let selectedDate = null;
     let activeButton = null;
 
-    /* DATE HELPERS */
+    /* HELPERS */
 
-    function dateKey(year, month, day) {
-      return `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    function dateKey(year,month,day) {
+      return (
+        `${year}-` +
+        `${String(month+1).padStart(2,'0')}-` +
+        `${String(day).padStart(2,'0')}`
+      );
     }
 
-    function shiftMonth(date, amount) {
+    function shiftMonth(date,n) {
       return new Date(
         date.getFullYear(),
-        date.getMonth() + amount,
+        date.getMonth()+n,
         1
       );
     }
 
     function dateParts(key) {
-      const [year, month, day] = key.split('-').map(Number);
+      const [year,month,day] =
+        key.split('-').map(Number);
+
       return {
         year,
-        month: month - 1,
+        month:month-1,
         day
       };
     }
 
+    function addText(parent,tag,text,className) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+
+      if (className) {
+        node.className = className;
+      }
+
+      parent.appendChild(node);
+      return node;
+    }
+
     /* CLOSE POPUP */
 
-    function closePopup(returnFocus = false) {
+    function closePopup(returnFocus=false) {
       const previous = activeButton;
 
       selectedDate = null;
@@ -1366,63 +1380,42 @@
         return;
       }
 
-      if (window.innerWidth <= 570) {
+      if (window.innerWidth<=570) {
         popup.style.removeProperty('top');
         popup.style.removeProperty('left');
         return;
       }
 
       const r = activeButton.getBoundingClientRect();
-
       const width = popup.offsetWidth;
       const height = popup.offsetHeight;
 
       const left = Math.max(
         14,
         Math.min(
-          r.left + r.width/2 - width/2,
-          window.innerWidth - width - 14
+          r.left+r.width/2-width/2,
+          window.innerWidth-width-14
         )
       );
 
-      const below = r.bottom + 12;
-      const above = r.top - height - 12;
+      const below = r.bottom+12;
+      const above = r.top-height-12;
 
       const top =
-        below + height <= window.innerHeight - 14
+        below+height<=window.innerHeight-14
           ? below
-          : above >= 14
+          : above>=14
             ? above
-            : Math.max(
-                14,
-                Math.min(
-                  (window.innerHeight - height)/2,
-                  window.innerHeight - height - 14
-                )
-              );
+            : Math.max(14,(window.innerHeight-height)/2);
 
       popup.style.left = `${left}px`;
       popup.style.top = `${top}px`;
     }
 
-    /* ADD SAFE TEXT ELEMENT */
+    /* CLICK ONCE TO OPEN, TWICE TO CLOSE */
 
-    function addText(container, tag, content, className) {
-      const el = document.createElement(tag);
-      el.textContent = content;
-
-      if (className) {
-        el.className = className;
-      }
-
-      container.appendChild(el);
-      return el;
-    }
-
-    /* SELECT AND UNSELECT DATES */
-
-    function toggleDate(button, key) {
-      if (selectedDate === key) {
+    function toggleDate(button,key) {
+      if (selectedDate===key) {
         closePopup();
         return;
       }
@@ -1440,9 +1433,7 @@
 
       const {year,month,day} = dateParts(key);
 
-      popupTitle.replaceChildren();
-
-      popupTitle.appendChild(
+      popupTitle.replaceChildren(
         document.createTextNode(
           `${months[month]} ${day}, ${year}`
         )
@@ -1475,57 +1466,59 @@
           addText(entry,'p',`Location: ${item.location}`);
         }
 
-        if (item.details && item.details.length) {
-          const ul = document.createElement('ul');
+        if (item.details?.length) {
+          const list = document.createElement('ul');
 
           item.details.forEach(detail => {
-            addText(ul,'li',detail);
+            addText(list,'li',detail);
           });
 
-          entry.appendChild(ul);
+          entry.appendChild(list);
         }
 
-        if (item.links && item.links.length) {
-          item.links.forEach(link => {
-            const a = document.createElement('a');
+        if (item.links?.length) {
+          item.links.forEach(([label,url]) => {
+            const anchor = document.createElement('a');
 
-            a.textContent = link.label;
-            a.href = link.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
+            anchor.href = url;
+            anchor.textContent = label;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
 
-            entry.appendChild(a);
+            entry.appendChild(anchor);
           });
         }
 
         popupContent.appendChild(entry);
       });
 
-      /* SHOW SCHOOL-DAY INFORMATION */
+      /* SCHOOL CALENDAR INFORMATION */
 
       if (markedDays[key]) {
-        const school = document.createElement('section');
-        school.className = 'popup-entry';
+        const entry = document.createElement('section');
+        entry.className = 'popup-entry';
 
-        addText(school,'h4','School Calendar');
-        addText(school,'p',markedDays[key].description);
+        addText(entry,'h4','School Calendar');
+        addText(entry,'p',markedDays[key].description);
 
-        popupContent.appendChild(school);
+        popupContent.appendChild(entry);
       }
 
-      if (items.length === 0 && !markedDays[key]) {
-        const text = schoolCodes[key]
-          ? `${schoolCodes[key]} school day; no other activity listed.`
-          : 'No activity listed.';
-
-        addText(popupContent,'p',text);
+      if (!items.length && !markedDays[key]) {
+        addText(
+          popupContent,
+          'p',
+          schoolCodes[key]
+            ? `${schoolCodes[key]} school day; no other activity listed.`
+            : 'No listed activity.'
+        );
       }
 
       popup.hidden = false;
       positionPopup();
     }
 
-    /* BUILD MONTH GRID */
+    /* BUILD MONTH */
 
     function makeMonth(year,month) {
       const panel = document.createElement('article');
@@ -1542,42 +1535,39 @@
       grid.className = 'day-grid';
 
       [
-        'Monday','Tuesday','Wednesday','Thursday','Friday'
+        'Monday','Tuesday','Wednesday',
+        'Thursday','Friday'
       ].forEach(name => {
-        const label = addText(
-          grid,'div',name[0],'weekday'
-        );
+        const label =
+          addText(grid,'div',name[0],'weekday');
+
         label.setAttribute('aria-label',name);
       });
 
-      const firstWeekday =
-        (new Date(year,month,1).getDay() + 6) % 7;
+      const weekday =
+        (new Date(year,month,1).getDay()+6)%7;
 
-      let firstMonday = 1 - firstWeekday;
+      let firstMonday = 1-weekday;
 
-      if (firstMonday + 4 < 1) {
+      if (firstMonday+4<1) {
         firstMonday += 7;
       }
 
       const lastDate =
-        (year === 2027 && month === 5)
+        year===2027 && month===5
           ? 4
           : new Date(year,month+1,0).getDate();
 
-      let weeks =
-        Math.ceil((lastDate - firstMonday + 1)/7);
+      const weeks =
+        Math.ceil((lastDate-firstMonday+1)/7);
 
-      if (year === 2027 && month === 5) {
-        weeks = Math.max(weeks,5);
-      }
-
-      for (let week=0; week<weeks; week++) {
-        for (let weekday=0; weekday<5; weekday++) {
+      for (let week=0;week<weeks;week++) {
+        for (let dayOfWeek=0;dayOfWeek<5;dayOfWeek++) {
 
           const day =
-            firstMonday + week*7 + weekday;
+            firstMonday+week*7+dayOfWeek;
 
-          if (day < 1 || day > lastDate) {
+          if (day<1 || day>lastDate) {
             const blank = document.createElement('div');
             blank.className = 'blank-day';
             blank.setAttribute('aria-hidden','true');
@@ -1586,72 +1576,84 @@
           }
 
           const key = dateKey(year,month,day);
+          const items = eventDetails[key] || [];
 
           const button = document.createElement('button');
-
           button.type = 'button';
           button.className = 'calendar-day';
           button.dataset.date = key;
 
-          button.setAttribute('aria-controls','day-popup');
-          button.setAttribute('aria-expanded','false');
+          button.setAttribute(
+            'aria-controls',
+            'day-popup'
+          );
+
+          button.setAttribute(
+            'aria-expanded',
+            'false'
+          );
 
           if (markedDays[key]) {
             button.classList.add(markedDays[key].type);
           }
 
-          const items = eventDetails[key] || [];
-          const isMeeting = meetingSet.has(key);
+          const meeting = meetingSet.has(key);
 
-          const isDeadline = items.some(
-            item => item.type === 'deadline'
+          const deadline = items.some(
+            item => item.type==='deadline'
           );
 
-          const hasEvent = items.some(
-            item => item.type === 'event'
+          const event = items.some(
+            item => item.type==='event'
           );
 
-          if (isMeeting) {
+          if (meeting) {
             button.classList.add(
               'meeting-day',
               'watermark-day'
             );
           }
 
-          if (hasEvent) {
+          if (event) {
             button.classList.add('event-day');
           }
 
-          if (isDeadline) {
+          if (deadline) {
             button.classList.add('deadline-day');
           }
 
           button.setAttribute(
             'aria-label',
             `${months[month]} ${day}, ${year}` +
-            (schoolCodes[key]
-              ? `, ${schoolCodes[key]} day`
-              : '') +
-            (items.length
-              ? `, ${items.map(item => item.title).join('; ')}`
-              : '') +
-            (markedDays[key]
-              ? `, ${markedDays[key].description}`
-              : '')
+            (
+              schoolCodes[key]
+                ? `, ${schoolCodes[key]} day`
+                : ''
+            ) +
+            (
+              items.length
+                ? `, ${items.map(i=>i.title).join('; ')}`
+                : ''
+            )
           );
 
           addText(
             button,
             'span',
-            day + (schoolCodes[key] || '')
+            day+(schoolCodes[key]||'')
           );
 
-          if (isDeadline || isMeeting || hasEvent) {
-            const note = isDeadline
-              ? 'DUE'
-              : (isMeeting ? 'NJHS' : 'EVENT');
-
-            addText(button,'span',note,'day-note');
+          if (deadline || meeting || event) {
+            addText(
+              button,
+              'span',
+              deadline
+                ? 'DUE'
+                : meeting
+                  ? 'NJHS'
+                  : 'EVENT',
+              'day-note'
+            );
           }
 
           button.addEventListener('click',() => {
@@ -1687,26 +1689,26 @@
 
       root.classList.toggle(
         'three-months',
-        viewMode === 'three'
+        viewMode==='three'
       );
 
       allYearButton.setAttribute(
         'aria-pressed',
-        String(viewMode === 'year')
+        String(viewMode==='year')
       );
 
       threeButton.setAttribute(
         'aria-pressed',
-        String(viewMode === 'three')
+        String(viewMode==='three')
       );
 
       controls.classList.toggle(
         'visible',
-        viewMode === 'three'
+        viewMode==='three'
       );
 
-      if (viewMode === 'year') {
-        for (let i=0; i<11; i++) {
+      if (viewMode==='year') {
+        for (let i=0;i<11;i++) {
           const d = shiftMonth(firstSchoolMonth,i);
 
           root.appendChild(
@@ -1716,7 +1718,7 @@
 
         root.appendChild(makeSemesterSummary());
       } else {
-        for (let i=0; i<3; i++) {
+        for (let i=0;i<3;i++) {
           const d = shiftMonth(windowStart,i);
 
           root.appendChild(
@@ -1733,12 +1735,10 @@
           `${end.getFullYear()}`;
 
         prevButton.disabled =
-          windowStart.getTime() <=
-          firstSchoolMonth.getTime();
+          windowStart<=firstSchoolMonth;
 
         nextButton.disabled =
-          windowStart.getTime() >=
-          lastWindowStart.getTime();
+          windowStart>=lastWindowStart;
       }
     }
 
@@ -1755,37 +1755,48 @@
     ];
 
     weekendDates.forEach(key => {
-      const {year,month,day} = dateParts(key);
+      const {month,day} = dateParts(key);
 
-      const titles = (eventDetails[key] || [])
-        .map(item => item.title);
+      const items = eventDetails[key] || [];
 
-      const btn = document.createElement('button');
+      const button = document.createElement('button');
 
-      btn.type = 'button';
-      btn.className = 'weekend-button';
-      btn.dataset.date = key;
+      button.type = 'button';
+      button.className = 'weekend-button';
+      button.dataset.date = key;
 
-      const due = (eventDetails[key] || [])
-        .some(item => item.type === 'deadline');
+      const due = items.some(
+        item => item.type==='deadline'
+      );
 
       if (due) {
-        btn.classList.add('deadline-day');
+        button.classList.add('deadline-day');
       }
 
-      btn.textContent =
-        `${due ? 'DUE · ' : ''}` +
+      button.textContent =
+        `${due?'DUE · ':''}` +
         `${months[month]} ${day} · ` +
-        `${titles.length > 1 ? '2 events' : titles[0]}`;
+        `${
+          items.length>1
+            ? `${items.length} events`
+            : items[0]?.title || 'Event'
+        }`;
 
-      btn.setAttribute('aria-controls','day-popup');
-      btn.setAttribute('aria-expanded','false');
+      button.setAttribute(
+        'aria-controls',
+        'day-popup'
+      );
 
-      btn.addEventListener('click',() => {
-        toggleDate(btn,key);
+      button.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      button.addEventListener('click',() => {
+        toggleDate(button,key);
       });
 
-      weekendContainer.appendChild(btn);
+      weekendContainer.appendChild(button);
     });
 
     /* VIEW CONTROLS */
@@ -1801,20 +1812,20 @@
     });
 
     prevButton.addEventListener('click',() => {
-      if (windowStart > firstSchoolMonth) {
+      if (windowStart>firstSchoolMonth) {
         windowStart = shiftMonth(windowStart,-1);
         render();
       }
     });
 
     nextButton.addEventListener('click',() => {
-      if (windowStart < lastWindowStart) {
+      if (windowStart<lastWindowStart) {
         windowStart = shiftMonth(windowStart,1);
         render();
       }
     });
 
-    /* POPUP CLOSING */
+    /* CLOSE POPUP */
 
     document.getElementById('day-popup-close')
       .addEventListener('click',() => {
@@ -1825,22 +1836,36 @@
       if (
         !popup.hidden &&
         !popup.contains(event.target) &&
-        !event.target.closest('.calendar-day,.weekend-button')
+        !event.target.closest(
+          '.calendar-day,.weekend-button'
+        )
       ) {
         closePopup();
       }
     });
 
     document.addEventListener('keydown',event => {
-      if (event.key === 'Escape' && !popup.hidden) {
+      if (
+        event.key==='Escape' &&
+        !popup.hidden
+      ) {
         closePopup(true);
       }
     });
 
-    window.addEventListener('resize',positionPopup);
-    window.addEventListener('scroll',positionPopup,{passive:true});
+    window.addEventListener(
+      'resize',
+      positionPopup
+    );
+
+    window.addEventListener(
+      'scroll',
+      positionPopup,
+      {passive:true}
+    );
 
     render();
+
   </script>
 </body>
 </html>
