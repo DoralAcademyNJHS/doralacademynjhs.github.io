@@ -7,141 +7,153 @@
   <title>Doral Academy NJHS</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="njhs-logo-clean.png">
-
   <style>
-    /* SINGLE HOMEPAGE WATERMARK */
+    /* Gentle, consistent layout: no colored announcement boxes. */
     .home-page .home-header::before,
     .home-page .watermark-section::before {
       content: none !important;
       display: none !important;
     }
-
+    .home-page .home-header .top-nav {
+      position: absolute;
+    }
     .home-page main {
       position: relative;
       isolation: isolate;
     }
-
     .home-page main::before {
       content: "";
       position: absolute;
       inset: 0;
       background: url("njhs-circle-logo.png")
-        center / min(760px, 85vw) auto no-repeat;
-      opacity: 0.055;
-      z-index: 1;
+        center / min(740px, 80vw) auto no-repeat;
+      opacity: .045;
+      z-index: -1;
       pointer-events: none;
     }
-
+    .home-page main > section {
+      position: relative;
+    }
+    .home-page main > section::before {
+      display: none !important;
+    }
     .home-page main > section > * {
       position: relative;
-      z-index: 2;
+      z-index: 1;
     }
-
     .home-page .title-text h1 span {
       display: inline;
     }
-
-    .home-page .home-header .top-nav {
-      position: absolute;
-    }
-
-    /* RESPONSIVE NAVIGATION */
-    .home-page .top-nav a.nav-presentations {
+    .home-page .nav-presentations {
       min-width: 0;
-      max-width: min(260px, 25vw);
-      box-sizing: border-box;
+      max-width: 260px;
     }
-
-    .home-page .nav-presentations .nav-label {
+    .home-page .nav-presentations span {
       display: block;
-      white-space: nowrap;
       overflow: hidden;
+      white-space: nowrap;
       text-overflow: ellipsis;
     }
 
-    /* ANNOUNCEMENTS */
-    .home-page .announcement-lead {
-      color: #34475b;
-      margin-bottom: 14px;
+    .home-page main > section {
+      max-width: 940px;
+      border: 1px solid #e0e7ee;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(0,35,70,.045);
+      padding: 30px 36px;
+      box-sizing: border-box;
     }
-
-    .home-page .announcement-list,
-    .home-page .month-events {
-      padding-left: 24px;
-      margin: 12px 0 18px;
+    .home-page section h2 {
+      margin-bottom: 12px;
     }
-
-    .home-page .announcement-list li,
-    .home-page .month-events li {
-      margin-bottom: 10px;
+    .home-page .section-label {
+      margin: 0 0 8px;
+      font: 700 12px Arial, sans-serif;
+      letter-spacing: .12em;
+      color: #65778a;
+      text-transform: uppercase;
+    }
+    .home-page .intro {
+      margin: 0 0 22px;
+      color: #425366;
+    }
+    .home-page .schedule {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .home-page .schedule li {
+      display: grid;
+      grid-template-columns: 116px minmax(0,1fr);
+      gap: 15px;
+      margin: 0;
+      padding: 15px 0;
+      border-bottom: 1px solid #e8edf2;
       line-height: 1.6;
     }
-
-    .home-page .announcement-list strong,
-    .home-page .month-events strong {
+    .home-page .schedule li:last-child {
+      border-bottom: 0;
+    }
+    .home-page .schedule-date {
+      font: 700 14px/1.5 Arial, sans-serif;
       color: #003366;
+      padding-top: 3px;
     }
-
-    .home-page .month-heading {
+    .home-page .schedule-copy strong {
+      color: #183a58;
+    }
+    .home-page .schedule-copy small {
+      display: block;
+      font: 14px/1.6 Arial, sans-serif;
+      color: #5a6a7b;
+      margin-top: 4px;
+    }
+    .home-page .plain-divider {
+      border: 0;
+      border-top: 1px solid #e4eaf0;
+      margin: 24px 0;
+    }
+    .home-page .minor-heading {
+      font: 700 20px Georgia, serif;
       color: #003366;
-      margin: 22px 0 10px;
-      font-size: 22px;
+      margin: 20px 0 8px;
     }
-
-    .home-page .deadline-text {
-      font-weight: bold;
-      color: #a52121;
+    .home-page .clean-list {
+      padding-left: 22px;
+      margin: 10px 0 16px;
     }
-
-    .home-page .announcement-details {
-      margin-top: 14px;
-      border: 1px solid #dce5ee;
-      border-radius: 10px;
-      background: rgba(244,248,253,0.8);
-      padding: 12px 15px;
-    }
-
-    .home-page .announcement-details summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #003366;
-    }
-
-    .home-page .announcement-details li {
+    .home-page .clean-list li {
       margin: 8px 0;
-      line-height: 1.5;
+      line-height: 1.65;
     }
-
-    .home-page .notice {
-      padding: 12px 14px;
-      border-left: 4px solid #c48715;
-      background: #fff8e8;
-      border-radius: 7px;
-      line-height: 1.5;
+    .home-page .inline-links {
+      margin-top: 15px;
+      font-size: 15px;
     }
-
+    .home-page .inline-links a,
     .home-page .calendar-link {
       color: #004b91;
-      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+    .home-page .footnote {
+      color: #5c6b78;
+      font-size: 14px;
+    }
+    .home-page .subtle-end {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e4eaf0;
     }
 
-    .home-page a {
-      overflow-wrap: anywhere;
-    }
-
-    /* MOBILE */
     @media (max-width: 700px) {
-
       .home-page .home-header {
         padding: 22px 16px 36px;
         min-height: 0;
-        box-sizing: border-box;
       }
-
       .home-page main::before {
         background-size: 350px auto;
       }
-
       .home-page .home-header .top-nav {
         position: relative;
         top: auto;
@@ -155,7 +167,6 @@
         max-width: 450px;
         margin: 0 auto;
       }
-
       .home-page .home-header .top-nav a {
         grid-column: span 2;
         min-width: 0;
@@ -164,105 +175,86 @@
         text-align: center;
         white-space: nowrap;
       }
-
-      .home-page .home-header .top-nav a.nav-presentations {
-        width: 100%;
-        max-width: 100%;
-        overflow: hidden;
-      }
-
       .home-page .home-header .top-nav a:nth-child(4),
       .home-page .home-header .top-nav a:nth-child(5) {
         grid-column: span 3;
       }
-
+      .home-page .home-header .nav-presentations {
+        width: 100%;
+        max-width: 100%;
+      }
       .home-page .home-header .hero-title-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
           "njhs doral"
           "title title";
-        justify-items: center;
         align-items: center;
+        justify-items: center;
         gap: 14px 10px;
         width: 100%;
         margin: 28px auto 0;
       }
-
       .home-page .home-header .njhs-logo {
         grid-area: njhs;
         width: 68px;
         height: 68px;
         padding: 5px;
       }
-
       .home-page .home-header .doral-logo {
         grid-area: doral;
         width: auto;
         height: 68px;
         max-width: 100px;
       }
-
       .home-page .home-header .title-text {
         grid-area: title;
         width: 100%;
         text-align: center;
       }
-
       .home-page .home-header h1 {
         font-size: clamp(29px,8vw,39px);
         line-height: 1.2;
         margin: 0 0 10px;
       }
-
       .home-page .title-text h1 span {
         display: block;
       }
-
       .home-page .home-header .title-text p {
         font-size: 13px;
         line-height: 1.65;
         max-width: 320px;
-        margin: 0 auto;
+        margin: auto;
       }
-
-      .home-page section {
-        box-sizing: border-box;
-        margin: 16px 12px;
-        padding: 22px 18px;
+      .home-page main > section {
+        margin: 18px 12px;
+        padding: 23px 19px;
       }
-
       .home-page section h2 {
         font-size: 27px;
       }
-
-      .home-page .month-heading {
-        font-size: 20px;
+      .home-page .schedule li {
+        grid-template-columns: 1fr;
+        gap: 3px;
       }
-
-      .home-page .month-events li,
-      .home-page .announcement-list li {
-        font-size: 15px;
+      .home-page .schedule-date {
+        padding: 0;
       }
     }
   </style>
 </head>
 
 <body class="home-page">
-
   <header class="home-header">
-
     <nav class="top-nav" aria-label="Main navigation">
       <a href="board.html">Board</a>
       <a href="about.html">About Us</a>
-
       <a href="powerpoints.html"
          class="nav-presentations"
-         aria-label="Presentations and Newsletters"
-         title="Presentations and Newsletters">
-        <span class="nav-label">Presentations and Newsletters</span>
+         title="Presentations and Newsletters"
+         aria-label="Presentations and Newsletters">
+        <span>Presentations and Newsletters</span>
       </a>
-
       <a href="contact.html">Contact Us</a>
       <a href="calendar.html">Calendar</a>
     </nav>
@@ -288,242 +280,137 @@
 
   <main>
 
+    <!-- WELCOME -->
     <section>
       <h2>Welcome</h2>
       <p>
-        Welcome to the Doral Academy National Junior Honor Society
-        website. Find chapter announcements, meeting dates,
-        service events, fundraising opportunities, and
-        information for members and families.
+        Welcome to Doral Academy's National Junior
+        Honor Society. Find chapter updates, meeting
+        presentations, service opportunities, and
+        important dates in one place.
       </p>
     </section>
 
-    <section>
-      <h2>Announcements</h2>
+    <!-- DECEMBER ANNOUNCEMENTS ONLY -->
+    <section aria-labelledby="announcements-heading">
+      <p class="section-label">Chapter updates</p>
+      <h2 id="announcements-heading">Announcements</h2>
 
-      <p class="announcement-lead">
-        Important deadlines and activities for the 2026–2027
-        school year, organized by month. Click a date on the
-        <a class="calendar-link" href="calendar.html">
-          NJHS Calendar
-        </a>
-        for more details.
+      <p class="intro">
+        December 2026 information and the current
+        semester requirements.
       </p>
 
-      <h3 class="month-heading">Membership Reminders</h3>
+      <h3 class="minor-heading">December 2026</h3>
 
-      <ul class="announcement-list">
+      <ul class="schedule">
         <li>
-          <strong>$15 NJHS club fee:</strong>
-          Payment was due <strong>November 14, 2026</strong>.
-          Members with unpaid fees should contact the NJHS sponsor.
+          <span class="schedule-date">Dec 2</span>
+          <div class="schedule-copy">
+            <strong>NJHS meeting</strong> and
+            <strong>Teen Art for Seniors</strong>
+            (4–5 PM, 401 Westward Drive, Miami Springs).
+            The art event involves making cards for
+            seniors; check the chapter's sign-up instructions.
+          </div>
         </li>
 
         <li>
-          <strong>Semester requirement:</strong>
-          Complete <strong>2 service events and 2 fundraisers</strong>
-          by <span class="deadline-text">
-            January 14, 2027 (14A) — DUE
-          </span>.
+          <span class="schedule-date">Dec 12</span>
+          <div class="schedule-copy">
+            <strong>Holiday Toy and Meal Distribution</strong>
+            at Mana Wynwood, 320 NW 23rd Street.
+            Time depends on the volunteer shift chosen.
+          </div>
         </li>
 
         <li>
-          <strong>Meetings:</strong>
-          Generally the first Wednesday of September–May,
-          except <strong>October 14</strong>.
-          There is <strong>no June meeting</strong>.
-        </li>
+          <span class="schedule-date">Dec 17 · DUE</span>
+          <div class="schedule-copy">
+            <strong>Cards for Hospitalized Kids</strong> —
+            submit by 11:59 PM. Three handmade cards
+            earn one event credit.
+            <strong>
+              Maximum: one event credit per school year
+            </strong>
+            from Cards for Hospitalized Kids activities.
 
-        <li>
-          <strong>Submitting proof:</strong>
-          Send event photos and details to
-          <a href="mailto:njhsdoralacademy@gmail.com">
-            njhsdoralacademy@gmail.com
-          </a>.
-          Include your name, grade, event name, and date.
-          Fundraiser proof must be submitted using the
-          designated form when available.
-        </li>
-      </ul>
-
-      <h3 class="month-heading">October 2026</h3>
-
-      <ul class="month-events">
-        <li>
-          <strong>October 14:</strong>
-          NJHS monthly meeting.
-        </li>
-
-        <li>
-          <strong>October 17, 9 AM–12 PM:</strong>
-          Klean Street Klean Minds community street cleanup,
-          5801 NE 2nd Avenue, Miami.
-        </li>
-
-        <li>
-          <strong>October 19, 3:30–4:30 PM:</strong>
-          Trivia Fun for new members, Orgill's Room 102A
-          (25 spaces).
-          <a href="https://forms.gle/LJaqfLmsAAzRFNNAA"
-             target="_blank" rel="noopener noreferrer">
-            Sign-up form
-          </a>.
-        </li>
-
-        <li>
-          <span class="deadline-text">
-            October 21, 11:59 PM — DUE:
-          </span>
-          Halloween Cards for Hospitalized Kids;
-          <strong>3 cards = 1 event credit</strong>,
-          with no multipliers.
-          Email addressed-envelope and mailing proof.
-        </li>
-
-        <li>
-          <strong>Fundraisers:</strong>
-          Global Empowerment Mission and Mia's Miracles.
-          Each requires a <strong>$7 donation for 1 credit</strong>;
-          no multipliers.
+            <small>
+              Email a photo of the addressed, enveloped
+              cards to njhsdoralacademy@gmail.com
+              and follow the mailing instructions
+              in the meeting presentation.
+            </small>
+          </div>
         </li>
       </ul>
 
-      <details class="announcement-details">
-        <summary>October Fundraiser Links and Proof Forms</summary>
-        <ul>
-          <li>
-            <strong>Global Empowerment Mission:</strong>
-            <a href="https://give.gem.org/campaign/735778/donate"
-               target="_blank" rel="noopener noreferrer">Donate</a>
-            ·
-            <a href="https://forms.gle/nMfaBUAVE4X3Z4fW6"
-               target="_blank" rel="noopener noreferrer">Submit proof</a>
-          </li>
-
-          <li>
-            <strong>Mia's Miracles:</strong>
-            <a href="https://mias-miracles.org/donate/"
-               target="_blank" rel="noopener noreferrer">Donate</a>
-            ·
-            <a href="https://forms.gle/xfF3gVF7sdRYBU6Y8"
-               target="_blank" rel="noopener noreferrer">Submit proof</a>
-          </li>
-        </ul>
-      </details>
-
-      <h3 class="month-heading">November 2026</h3>
-
-      <ul class="month-events">
-        <li><strong>November 4:</strong> NJHS monthly meeting.</li>
-
-        <li>
-          <span class="deadline-text">
-            November 20, 11:59 PM — DUE:
-          </span>
-          Thanksgiving Cards for Hospitalized Kids;
-          <strong>3 cards = 1 event credit</strong>,
-          no multipliers. Email proof of addressed cards and mailing.
-        </li>
-
-        <li>
-          <strong>November 21, 9 AM–12 PM:</strong>
-          Klean Streets Klean Minds cleanup,
-          5801 NE 2nd Avenue, Miami.
-        </li>
-
-        <li>
-          <strong>November 21, 22, 28 &amp; 29:</strong>
-          Box of Joy volunteering at 2260 NW 114th Avenue,
-          Miami. Sign-up information and available shifts
-          are in the November newsletter.
-        </li>
-
-        <li>
-          <strong>Fundraiser:</strong>
-          Wounded Warrior Project.
-          <strong>$7 = 1 credit</strong>, no multipliers.
-          <a href="https://support.woundedwarriorproject.org/Default.aspx?tsid=37977"
-             target="_blank" rel="noopener noreferrer">Donation page</a>
-          ·
-          <a href="https://forms.gle/F6t3YPgR1nLFfQQY8"
-             target="_blank" rel="noopener noreferrer">Submit proof</a>.
-          Indicate the donation is on behalf of
-          <strong>Doral Academy NJHS</strong>.
-        </li>
-      </ul>
-
-      <h3 class="month-heading">December 2026</h3>
-
-      <ul class="month-events">
-        <li>
-          <strong>December 2:</strong>
-          NJHS monthly meeting.
-        </li>
-
-        <li>
-          <strong>December 2, 4–5 PM:</strong>
-          <strong>Teen Art for Seniors (Community Action Days)</strong>.
-          Make cards for seniors at 401 Westward Drive,
-          Miami Springs, FL 33166.
-          No organization RSVP required; check the NJHS
-          club sign-up information.
-        </li>
-
-        <li>
-          <strong>December 12:</strong>
-          Holiday Toy and Meal Distribution at Mana Wynwood,
-          320 NW 23rd Street, Miami.
-          Time depends on the chosen shift.
-        </li>
-
-        <li>
-          <span class="deadline-text">
-            December 17, 2026, 11:59 PM — DUE:
-          </span>
-          Holiday Cards for Hospitalized Kids.
-          <strong>3 cards = 1 event credit</strong>.
-          Members can earn a maximum of
-          <strong>2 event credits from card events</strong>.
-          Email proof of addressed, enveloped cards.
-        </li>
-
-        <li>
-          <strong>Fundraisers:</strong>
-          Cristina's Academy and Box of Joy /
-          Cross Catholic Outreach.
-          <strong>$7 = 1 credit</strong>, no multipliers.
-          Donation and proof-form URLs have not been provided.
-        </li>
-      </ul>
-
-      <p class="notice">
-        <strong>December reminder:</strong>
-        Use the NJHS club sign-up instructions for events
-        and the designated proof forms for donations.
-        The December fundraiser links have not yet been provided.
-      </p>
+      <h3 class="minor-heading">December fundraisers</h3>
 
       <p>
-        See
-        <a class="calendar-link" href="calendar.html">
-          the interactive calendar
-        </a>
-        for times, addresses, proof requirements,
-        and event details.
+        <strong>Cristina's Academy</strong> and
+        <strong>Box of Joy / Cross Catholic Outreach</strong>.
+        A $7 donation earns one fundraiser credit;
+        larger donations do not earn additional credits.
+        Include <strong>Doral Academy NJHS</strong>
+        in the donation note or comments as instructed
+        in the December meeting presentation.
+      </p>
+
+      <p class="footnote">
+        Donation and proof-submission links are
+        available through the chapter's materials
+        when provided.
+      </p>
+
+      <hr class="plain-divider">
+
+      <h3 class="minor-heading">Member reminders</h3>
+
+      <ul class="clean-list">
+        <li>
+          <strong>January 14, 2027:</strong>
+          Complete two service-event credits and
+          two fundraiser credits for the first semester.
+        </li>
+
+        <li>
+          <strong>Cards for Hospitalized Kids:</strong>
+          A maximum of
+          <strong>one event credit per school year</strong>
+          can come from these card-making activities,
+          even if you participate in more than one month.
+        </li>
+
+        <li>
+          <strong>Club fee:</strong>
+          The annual $15 fee should be paid.
+          Contact the sponsor if you need to
+          check your status.
+        </li>
+      </ul>
+
+      <p class="inline-links subtle-end">
+        View the
+        <a href="calendar.html">interactive calendar</a>
+        for detailed event information or open the
+        <a href="powerpoints.html">
+          December meeting presentation and newsletter
+        </a>.
       </p>
     </section>
 
+    <!-- CONTACT -->
     <section>
       <h2>Contact</h2>
       <p>
-        Email:
+        Questions? Email the chapter at
         <a href="mailto:njhsdoralacademy@gmail.com">
           njhsdoralacademy@gmail.com
-        </a>
+        </a>.
       </p>
     </section>
 
   </main>
-
 </body>
 </html>
