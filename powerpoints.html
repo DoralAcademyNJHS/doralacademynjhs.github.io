@@ -1,14 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Presentations and Newsletters - Doral Academy NJHS</title>
+
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="njhs-logo-clean.png">
 
   <style>
+
+    /* PAGE TITLE */
+
     .presentations-page .page-title {
       display: block;
       max-width: 100%;
@@ -17,12 +23,14 @@
       white-space: nowrap;
     }
 
+    /* TWO-COLUMN LAYOUT */
+
     .presentations-page .materials-layout {
       display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
       gap: 24px;
-      width: min(1200px,calc(100% - 36px));
+      width: min(1200px, calc(100% - 36px));
       max-width: 1200px;
       margin: 30px auto 55px;
     }
@@ -31,26 +39,30 @@
       min-width: 0;
       width: auto;
       max-width: none;
-      padding: 0;
       margin: 0;
-      background: transparent;
+      padding: 0;
       border: 0;
+      background: transparent;
       box-shadow: none;
     }
+
+    /* COLUMN HEADINGS */
 
     .presentations-page .column-heading {
       margin: 0 0 8px;
       padding-bottom: 11px;
       border-bottom: 2px solid #cbd9e6;
       color: #003366;
-      font: 700 29px Georgia,serif;
+      font: 700 29px Georgia, serif;
     }
 
     .presentations-page .column-intro {
+      margin: 0 0 20px;
       color: #566a7c;
       font-size: 14px;
-      margin: 0 0 20px;
     }
+
+    /* DOCUMENT LIST */
 
     .presentations-page .material-list {
       display: flex;
@@ -58,16 +70,22 @@
       gap: 16px;
     }
 
+    /* DOCUMENT CARDS */
+
     .presentations-page .material-card {
       display: grid;
-      grid-template-columns: 165px minmax(0,1fr);
+      grid-template-columns: 165px minmax(0, 1fr);
       overflow: hidden;
-      background: white;
+
+      background: #ffffff;
       border: 1px solid #dfe7ef;
       border-radius: 13px;
+
       box-shadow: 0 3px 14px rgba(0,35,70,.06);
-      transition: box-shadow .18s ease,
-                  transform .18s ease;
+
+      transition:
+        box-shadow .18s ease,
+        transform .18s ease;
     }
 
     .presentations-page .material-card:hover {
@@ -75,15 +93,19 @@
       box-shadow: 0 7px 20px rgba(0,35,70,.11);
     }
 
+    /* PREVIEW IMAGES */
+
     .presentations-page .material-preview {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+
+      box-sizing: border-box;
       min-height: 208px;
+      padding: 10px;
+
       background: #eef3f8;
       text-decoration: none;
-      box-sizing: border-box;
     }
 
     .presentations-page .material-preview img {
@@ -97,45 +119,56 @@
       background: #f5f1ed;
     }
 
+    /* CARD CONTENT */
+
     .presentations-page .material-content {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding: 17px;
+
       min-width: 0;
+      padding: 17px;
     }
 
     .presentations-page .material-date {
-      font: 700 11px Arial,sans-serif;
+      margin: 0 0 8px;
+      color: #607385;
+
+      font: 700 11px Arial, sans-serif;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: #607385;
-      margin: 0 0 8px;
     }
 
     .presentations-page .material-content h3 {
       margin: 0 0 8px;
-      font: 700 20px/1.25 Georgia,serif;
       color: #003366;
+
+      font: 700 20px/1.25 Georgia, serif;
       overflow-wrap: anywhere;
     }
 
     .presentations-page .material-description {
       margin: 0 0 17px;
-      font-size: 14px;
       color: #46566a;
+      font-size: 14px;
       line-height: 1.55;
     }
 
+    /* DOCUMENT BUTTONS */
+
     .presentations-page .material-button {
       display: inline-block;
+
       margin-top: auto;
       padding: 9px 14px;
+
       color: white !important;
       background: #003366;
+
       border: 0;
       border-radius: 7px;
-      font: 700 13px Arial,sans-serif;
+
+      font: 700 13px Arial, sans-serif;
       text-decoration: none;
       text-align: center;
     }
@@ -143,6 +176,13 @@
     .presentations-page a.material-button:hover {
       background: #001d3a;
     }
+
+    .presentations-page a:focus-visible {
+      outline: 3px solid #2875b9;
+      outline-offset: 3px;
+    }
+
+    /* SEPTEMBER UNAVAILABLE CARD */
 
     .presentations-page .unavailable-card:hover {
       transform: none;
@@ -155,13 +195,16 @@
     .presentations-page .na-cover {
       display: grid;
       place-items: center;
-      height: 190px;
+
       width: 100%;
+      height: 190px;
+
       background: #e1e5e9;
       border: 1px dashed #aeb7c1;
       border-radius: 6px;
-      font: 800 34px Arial,sans-serif;
+
       color: #89919a;
+      font: 800 34px Arial, sans-serif;
     }
 
     .presentations-page .unavailable-button:disabled {
@@ -171,67 +214,86 @@
       opacity: 1;
     }
 
-    .presentations-page .material-note {
-      color: #657284;
-      font-size: 12px;
-      margin: 7px 0 0;
-    }
+    /* TABLET */
 
-    @media (min-width:761px) and (max-width:1050px) {
+    @media (min-width: 761px) and (max-width: 1050px) {
+
       .presentations-page .material-card {
         grid-template-columns: 1fr;
       }
+
       .presentations-page .material-preview {
         min-height: 175px;
       }
+
       .presentations-page .material-preview img,
       .presentations-page .na-cover {
         height: 160px;
       }
+
     }
 
-    @media (max-width:760px) {
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+
       .presentations-page .materials-layout {
         grid-template-columns: 1fr;
-        width: min(570px,calc(100% - 24px));
+        width: min(570px, calc(100% - 24px));
       }
+
       .presentations-page .page-title {
-        font-size: clamp(22px,6.8vw,35px);
+        font-size: clamp(22px, 6.8vw, 35px);
       }
+
     }
 
-    @media (max-width:440px) {
+    /* SMALL PHONES */
+
+    @media (max-width: 440px) {
+
       .presentations-page .material-card {
-        grid-template-columns: 122px minmax(0,1fr);
+        grid-template-columns: 122px minmax(0, 1fr);
       }
+
       .presentations-page .material-preview {
         padding: 7px;
         min-height: 175px;
       }
+
       .presentations-page .material-preview img,
       .presentations-page .na-cover {
         height: 160px;
       }
+
       .presentations-page .material-content {
         padding: 12px;
       }
+
       .presentations-page .material-content h3 {
         font-size: 17px;
       }
+
       .presentations-page .material-description {
         font-size: 12px;
       }
+
       .presentations-page .material-button {
         font-size: 12px;
         padding: 8px 10px;
       }
+
     }
+
   </style>
 </head>
 
 <body class="presentations-page">
 
+  <!-- HEADER -->
+
   <header>
+
     <nav class="top-nav" aria-label="Main navigation">
       <a href="index.html">Home</a>
     </nav>
@@ -241,14 +303,21 @@
     </h1>
 
     <p>Doral Academy National Junior Honor Society</p>
+
   </header>
 
   <main class="materials-layout">
 
-    <!-- PRESENTATIONS COLUMN -->
+    <!-- ===============================
+         LEFT: PRESENTATIONS
+         =============================== -->
 
     <section class="materials-column">
-      <h2 class="column-heading">Presentations</h2>
+
+      <h2 class="column-heading">
+        Presentations
+      </h2>
+
       <p class="column-intro">
         Chapter meeting slides and updates.
       </p>
@@ -256,229 +325,376 @@
       <div class="material-list">
 
         <!-- INTEREST MEETING -->
+
         <article class="material-card">
-          <a class="material-preview"
-             href="NJHS%20Interest%20Meeting%2026-27%20PowerPoint.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="njhs-interest-cover.png"
-                 alt="Interest Meeting presentation cover"
-                 loading="lazy">
+
+          <a
+            class="material-preview"
+            href="NJHS%20Interest%20Meeting%2026-27%20PowerPoint.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="njhs-interest-cover.png"
+              alt="Interest Meeting presentation cover"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">2026–2027</p>
+
+            <p class="material-date">
+              2026–2027
+            </p>
+
             <h3>Interest Meeting</h3>
+
             <p class="material-description">
               Membership and chapter introduction.
             </p>
-            <a class="material-button"
-               href="NJHS%20Interest%20Meeting%2026-27%20PowerPoint.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="NJHS%20Interest%20Meeting%2026-27%20PowerPoint.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Presentation
+
             </a>
+
           </div>
+
         </article>
 
         <!-- OCTOBER MEETING -->
+
         <article class="material-card">
-          <a class="material-preview"
-             href="njhs-october-2026.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="njhs-october-cover.png"
-                 alt="October meeting cover"
-                 loading="lazy">
+
+          <a
+            class="material-preview"
+            href="njhs-october-2026.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="njhs-october-cover.png"
+              alt="October NJHS Meeting cover"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">October 14, 2026</p>
+
+            <p class="material-date">
+              October 14, 2026
+            </p>
+
             <h3>October Meeting</h3>
+
             <p class="material-description">
               Chapter updates and event information.
             </p>
-            <a class="material-button"
-               href="njhs-october-2026.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="njhs-october-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Presentation
+
             </a>
+
           </div>
+
         </article>
 
         <!-- NOVEMBER MEETING -->
+
         <article class="material-card">
-          <a class="material-preview"
-             href="njhs-november-2026.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="njhs-november-cover.png"
-                 alt="November meeting cover"
-                 loading="lazy">
+
+          <a
+            class="material-preview"
+            href="njhs-november-2026.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="njhs-november-cover.png"
+              alt="November NJHS Meeting cover"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">November 4, 2026</p>
+
+            <p class="material-date">
+              November 4, 2026
+            </p>
+
             <h3>November Meeting</h3>
+
             <p class="material-description">
               Volunteer opportunities and reminders.
             </p>
-            <a class="material-button"
-               href="njhs-november-2026.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="njhs-november-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Presentation
+
             </a>
+
           </div>
+
         </article>
 
-        <!-- NEW DECEMBER MEETING -->
+        <!-- DECEMBER MEETING -->
+
         <article class="material-card">
-          <a class="material-preview"
-             href="NJHS%20December%20Meeting%2026-27.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="njhs-dec-2026-meeting-cover.png"
-                 alt="December NJHS meeting slide cover"
-                 loading="lazy">
+
+          <a
+            class="material-preview"
+            href="NJHS%20December%20Meeting%2026-27.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="njhs-dec-2026-meeting-cover.png"
+              alt="December NJHS Meeting presentation cover"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">December 2, 2026</p>
+
+            <p class="material-date">
+              December 2, 2026
+            </p>
+
             <h3>December Meeting</h3>
+
             <p class="material-description">
               December service activities, fundraisers,
-              chapter fee, and the one-credit annual card limit.
+              chapter fee, and membership reminders.
             </p>
-            <a class="material-button"
-               href="NJHS%20December%20Meeting%2026-27.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="NJHS%20December%20Meeting%2026-27.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Presentation
+
             </a>
+
           </div>
+
         </article>
 
       </div>
+
     </section>
 
-    <!-- NEWSLETTERS COLUMN -->
+    <!-- ===============================
+         RIGHT: NEWSLETTERS
+         =============================== -->
 
     <section class="materials-column">
-      <h2 class="column-heading">Newsletters</h2>
+
+      <h2 class="column-heading">
+        Newsletters
+      </h2>
+
       <p class="column-intro">
         Monthly newsletters in chronological order.
       </p>
 
       <div class="material-list">
 
-        <!-- SEPTEMBER: UNAVAILABLE -->
+        <!-- SEPTEMBER N/A -->
+
         <article class="material-card unavailable-card">
+
           <div class="material-preview placeholder-preview">
-            <div class="na-cover" aria-label="No cover available">
+
+            <div
+              class="na-cover"
+              aria-label="No September newsletter available">
               N/A
             </div>
+
           </div>
 
           <div class="material-content">
-            <p class="material-date">September 2026</p>
+
+            <p class="material-date">
+              September 2026
+            </p>
+
             <h3>September Newsletter</h3>
+
             <p class="material-description">
               Not available.
             </p>
-            <button class="material-button unavailable-button"
-                    type="button" disabled>
+
+            <button
+              class="material-button unavailable-button"
+              type="button"
+              disabled>
+
               Unavailable
+
             </button>
+
           </div>
+
         </article>
 
-        <!-- OCTOBER: ORIGINAL PDF -->
+        <!-- OCTOBER NEWSLETTER: ORIGINAL PDF -->
+
         <article class="material-card">
-          <a class="material-preview newsletter-preview"
-             href="October%20Newsletter%202026.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="njhs-oct-2026-original-collage.png"
-                 alt="October volunteer activity photo collage"
-                 loading="lazy">
+
+          <a
+            class="material-preview newsletter-preview"
+            href="October%20Newsletter%202026.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="njhs-oct-2026-original-collage.png"
+              alt="October 2026 volunteer activity collage"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">October 2026</p>
+
+            <p class="material-date">
+              October 2026
+            </p>
+
             <h3>October Newsletter</h3>
+
             <p class="material-description">
               Community service and chapter updates.
             </p>
-            <a class="material-button"
-               href="October%20Newsletter%202026.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="October%20Newsletter%202026.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Newsletter
+
             </a>
+
           </div>
+
         </article>
 
-        <!-- NOVEMBER: ORIGINAL PDF -->
+        <!-- NOVEMBER NEWSLETTER: ORIGINAL PDF -->
+
         <article class="material-card">
-          <a class="material-preview newsletter-preview"
-             href="November%20Newsletter%202026.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="njhs-nov-2026-original-collage.png"
-                 alt="November volunteer activity photo collage"
-                 loading="lazy">
+
+          <a
+            class="material-preview newsletter-preview"
+            href="November%20Newsletter%202026.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="njhs-nov-2026-original-collage.png"
+              alt="November 2026 volunteer activity collage"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">November 2026</p>
+
+            <p class="material-date">
+              November 2026
+            </p>
+
             <h3>November Newsletter</h3>
+
             <p class="material-description">
               Service, volunteer, and fundraiser highlights.
             </p>
-            <a class="material-button"
-               href="November%20Newsletter%202026.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="November%20Newsletter%202026.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Newsletter
+
             </a>
+
           </div>
+
         </article>
 
-        <!-- NEW DECEMBER NEWSLETTER -->
+        <!-- =========================================
+             DECEMBER NEWSLETTER: CORRECT NJHS PDF
+             ========================================= -->
+
         <article class="material-card">
-          <a class="material-preview newsletter-preview"
-             href="NHS%20December%20Newsletter%2026-27%20%28full%29.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-            <img src="nhs-dec-2026-newsletter-cover.png"
-                 alt="NHS Doral December newsletter cover"
-                 loading="lazy">
+
+          <a
+            class="material-preview newsletter-preview"
+            href="NJHS%20December%20Newsletter%202026.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open December 2026 NJHS Newsletter">
+
+            <img
+              src="njhs-dec-2026-newsletter-cover.png"
+              alt="NJHS December 2026 newsletter cover with volunteer photos"
+              loading="lazy">
+
           </a>
 
           <div class="material-content">
-            <p class="material-date">December 2026</p>
-            <h3>December Newsletter (NHS)</h3>
+
+            <p class="material-date">
+              December 2026
+            </p>
+
+            <h3>December Newsletter</h3>
+
             <p class="material-description">
-              December drives, volunteer opportunities,
-              and chapter notices.
+              Holiday service activities,
+              volunteer opportunities,
+              and chapter fundraisers.
             </p>
-            <a class="material-button"
-               href="NHS%20December%20Newsletter%2026-27%20%28full%29.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
+
+            <a
+              class="material-button"
+              href="NJHS%20December%20Newsletter%202026.pdf"
+              target="_blank"
+              rel="noopener noreferrer">
+
               Open Newsletter
+
             </a>
-            <p class="material-note">
-              Uploaded document is labeled NHS Doral.
-            </p>
+
           </div>
+
         </article>
 
       </div>
+
     </section>
 
   </main>
+
 </body>
 </html>
